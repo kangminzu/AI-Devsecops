@@ -1,0 +1,24 @@
+[Unit]
+Description=AI-DevSecOps verification worker
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=ai-devsecops
+UMask=0007
+EnvironmentFile=/etc/ai-devsecops/worker.env
+EnvironmentFile=-/etc/ai-devsecops/operations.env
+Environment=AI_DEVSECOPS_TRIVY_BIN=/usr/local/bin/trivy
+Environment=AI_DEVSECOPS_WORKER_UNIT=ai-devsecops-worker.service
+ExecStart=/opt/ai-devsecops/venv/bin/ai-devsecops worker --host 127.0.0.1 --port 8767
+Restart=on-failure
+RestartSec=5
+MemoryMax=2G
+MemorySwapMax=0
+CPUQuota=200%
+TasksMax=256
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target

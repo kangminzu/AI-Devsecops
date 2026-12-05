@@ -1,0 +1,31 @@
+# Local deployment acceptance host. Requires Lima >= 2.3 on macOS.
+# No host directories, Docker socket, SSH agent, or automatic port forwarding.
+minimumLimaVersion: 2.3.0
+vmType: vz
+arch: aarch64
+cpus: 2
+# This leaves room for the Worker, API and OS alongside a 3 GiB job.
+memory: 5GiB
+disk: 24GiB
+images:
+  - location: https://cloud.debian.org/images/cloud/trixie/20261103-2651/debian-13-genericcloud-arm64-20261103-2651.qcow2
+    arch: aarch64
+    digest: sha512:5d3ecec46fd29605db4084388a1e2eb82fd19a80202898f962840ea73793261de721e505e3877c829ae86c37fdd2f6c205b0b3b1337a89d0d4b98d9081adc0c2
+mounts: []
+containerd:
+  system: false
+  user: false
+ssh:
+  forwardAgent: false
+networkOpts:
+  hostLoopback: false
+propagateProxyEnv: false
+portForwards:
+  - guestPort: 8766
+    hostPort: 18766
+    hostIP: 127.0.0.1
+  - guestPortRange: [1, 65535]
+    guestIP: 0.0.0.0
+    guestIPMustBeZero: false
+    proto: any
+    ignore: true

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>데모 영상과 검증 결과 · AI-DevSecOps</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.55 Inter, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #172822; background: #f6f8f6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #102c24; color: #f3f9f5; }
+    nav, main { width: min(960px, 92%); margin: auto; }
+    nav { display: flex; gap: 20px; align-items: center; min-height: 62px; }
+    nav strong { margin-right: auto; font-size: 1.3rem; letter-spacing: -.04em; }
+    nav a { color: inherit; }
+    a { color: #116148; text-underline-offset: .18em; }
+    main { padding: 2rem 0 4rem; }
+    h1, h2 { letter-spacing: -.045em; line-height: 1.2; margin: 0; }
+    h1 { font-size: clamp(2.15rem, 5vw, 3.6rem); }
+    h2 { font-size: 1.75rem; }
+    section { scroll-margin-top: 18px; }
+    section + section { margin-top: 3rem; }
+    p { margin: .75rem 0 1.2rem; }
+    video { width: 100%; display: block; aspect-ratio: 16 / 9; background: #132c25; border: 1px solid #d6dfd9; border-radius: 10px; object-fit: contain; }
+    .results { overflow-x: auto; background: white; border: 1px solid #cbd9d0; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: .85rem; border-bottom: 1px solid #e0e7e2; vertical-align: top; }
+    thead { background: #edf3ee; } tbody tr:last-child > * { border-bottom: 0; }
+    td small, th small { display: block; font-weight: 400; color: #52615a; }
+    .links { display: flex; gap: .45rem 1.2rem; flex-wrap: wrap; padding: 0; list-style: none; }
+    @media (max-width: 560px) { th, td { padding: .55rem .4rem; font-size: .88rem; } nav { gap: 12px; } }
+  </style>
+</head>
+<body>
+<header><nav aria-label="주요 링크"><strong>AI-DevSecOps</strong><a href="#video">영상</a><a href="#results">결과</a><a href="https://github.com/kangminzu/AI-Devsecops">GitHub</a></nav></header>
+<main>
+  <section id="video" aria-labelledby="video-title">
+    <h1 id="video-title">데모 영상</h1>
+    <p>예제 ZIP을 등록하고 빌드·테스트 조건 초안을 검토하는 화면을 담았습니다. npm과 Python 검증 결과는 이전 Linux Worker 실행에서 측정한 기록입니다.</p>
+    <video controls playsinline preload="metadata" poster="demo-preview.png" aria-label="AI-DevSecOps 한국어 화면 시연">
+      <source src="demo.mp4" type="video/mp4">
+      <a href="demo.mp4">MP4 영상 열기</a>
+    </video>
+    <ul class="links"><li><a href="demo.mp4" download>영상 다운로드</a></li><li><a href="https://github.com/kangminzu/AI-Devsecops#빠른-시작">로컬 실행 방법</a></li></ul>
+  </section>
+  <section id="results" aria-labelledby="results-title">
+    <h2 id="results-title">검증 결과</h2>
+    <p>발견 건수는 원본과 패치 후보의 스캐너 결과입니다. 테스트나 HTTP 검사가 실패하면 대상 취약점이 사라져도 후보 검증은 실패합니다.</p>
+    <div class="results"><table>
+      <thead><tr><th scope="col">패키지</th><th scope="col">발견 건수<br><small>원본 → 후보</small></th><th scope="col">후보 검사</th></tr></thead>
+      <tbody>
+        {% for run in demo.verified %}
+        <tr><th scope="row">{{ run.target.package }}<small>{{ run.target.installed_version }} → {{ run.target.fixed_version }}</small></th>
+          <td>{{ run.baseline.findings }} → {{ run.candidate.findings }}</td><td>테스트 {{ run.candidate.test }}<small>HTTP {{ run.candidate.http }}</small></td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+    <h3>원본 실행 기록</h3>
+    <ul class="links"><li><a href="package-runs.json">npm·Python JSON</a></li></ul>
+  </section>
+</main>
+</body>
+</html>

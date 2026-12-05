@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AI-DevSecOps{% endblock %}</title>
+  <link rel="stylesheet" href="/static/app.css">
+  {% block scripts %}{% endblock %}
+</head>
+<body>
+  <header class="site"><nav><a class="brand" href="/"><span class="mark" aria-hidden="true">A</span>AI-DevSecOps</a><span class="divider"></span><a href="/">작업 공간</a><a href="/demo">실측 데모</a></nav></header>
+  <main>{% block body %}{% endblock %}</main>
+</body>
+</html>

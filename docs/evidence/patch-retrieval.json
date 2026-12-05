@@ -1,0 +1,253 @@
+{
+  "schema": "patch-evidence-v1",
+  "measured_at": "2026-12-03T13:11:07.998385+00:00",
+  "scope": "Source registration, Trivy scan and patch evidence retrieval on the two public fixtures.",
+  "cases": [
+    {
+      "fixture": "npm",
+      "source_sha256": "24fdcaadbfc9cd80e2fa35a094f27988938939e8f4603b28d9f40f0fb3a581b9",
+      "fixture_source": "examples/npm-demo.zip",
+      "scanner": {
+        "tool": "Trivy fs",
+        "version": "0.76.2",
+        "db_sha256": "9d4b9cf642333eedc20a9739039879efb9ed65280259761f078de636f6588b11",
+        "scan_sha256": "9b2205a8dd3bc06f20d87efe520448ebab7341c887e522bd577785aaa64991be"
+      },
+      "coordinate": {
+        "id": "CVE-2021-23337",
+        "ecosystem": "npm",
+        "component_name": "lodash",
+        "installed_version": "4.17.20",
+        "fixed_version": "4.17.21",
+        "severity": "HIGH"
+      },
+      "candidate": {
+        "ecosystem": "npm",
+        "cve_id": "CVE-2021-23337",
+        "package": "lodash",
+        "installed_version": "4.17.20",
+        "fixed_version": "4.17.21"
+      },
+      "matched_evidence": [
+        {
+          "source_id": "GHSA-35jh-r3h4-6jhm",
+          "source_kind": "github_advisory",
+          "url": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm",
+          "api_url": "https://api.github.com/advisories?cve_id=CVE-2021-23337&ecosystem=npm&type=reviewed&per_page=20",
+          "sha256": "b8d0e49f22c84374bf510682ac1bcf8f93449a92b0b23f0d123fa41c1d867957",
+          "captured_at": "2026-12-03T13:07:51.979715+00:00",
+          "package": "lodash",
+          "affected_range": "< 4.17.21",
+          "fixed_version": "4.17.21"
+        },
+        {
+          "source_id": "GHSA-35jh-r3h4-6jhm",
+          "source_kind": "osv",
+          "url": "https://osv.dev/vulnerability/GHSA-35jh-r3h4-6jhm",
+          "api_url": "https://api.osv.dev/v1/vulns/GHSA-35jh-r3h4-6jhm",
+          "sha256": "1cee82c254d58a08d607beb6930b1d2713d7d2206f2e355dd432f0db74f8b915",
+          "captured_at": "2026-12-03T13:10:57.699720+00:00",
+          "upstream": "GitHub Reviewed",
+          "package": "lodash",
+          "affected_range": "< 4.17.21",
+          "affected_ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.17.21"
+                }
+              ]
+            }
+          ],
+          "matched_interval": {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "4.17.21"
+              }
+            ]
+          },
+          "fixed_version": "4.17.21",
+          "aliases": [
+            "CVE-2021-23337"
+          ]
+        }
+      ],
+      "contextual_reviewed": [
+        {
+          "source_id": "GHSA-35jh-r3h4-6jhm",
+          "package": "lodash-es",
+          "affected_range": "< 4.17.21",
+          "fixed_version": "4.17.21"
+        },
+        {
+          "source_id": "GHSA-35jh-r3h4-6jhm",
+          "package": "lodash.template",
+          "affected_range": "<= 4.5.0",
+          "fixed_version": null
+        },
+        {
+          "source_id": "GHSA-35jh-r3h4-6jhm",
+          "package": "lodash-template",
+          "affected_range": "<= 1.0.0",
+          "fixed_version": null
+        }
+      ],
+      "retrieval_manifest_sha256": "6068efb564abecfb0e7cea4cc3136b09a5cf8a56ea1b9e63da6bf39159702ffd",
+      "cve_context": [
+        {
+          "source_id": "CVE-2021-23337",
+          "source_kind": "cve_list",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2021-23337",
+          "api_url": "https://cveawg.mitre.org/api/cve/CVE-2021-23337",
+          "sha256": "26901438e5dae4d046baf75c2508a1f44b1e617f680d2e844cf917c8c0fab8ff",
+          "captured_at": "2026-12-03T13:10:58.647689+00:00",
+          "upstream": "snyk",
+          "products": [
+            {
+              "product": "Lodash",
+              "versions": [
+                {
+                  "version": "prior to 4.17.21",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "python",
+      "source_sha256": "791cd49b5529b1db1cbe90a6f4e1612d007cec4288ef613484a42224da52ae0c",
+      "fixture_source": "examples/python-demo",
+      "scanner": {
+        "tool": "Trivy sbom",
+        "version": "0.76.2",
+        "db_sha256": "9d4b9cf642333eedc20a9739039879efb9ed65280259761f078de636f6588b11",
+        "scan_sha256": "d073275650626dd7bc661c015862f990216034dbb7ba167a4e9c7fceb8fcfc75"
+      },
+      "coordinate": {
+        "id": "CVE-2023-30861",
+        "ecosystem": "PyPI",
+        "component_name": "flask",
+        "installed_version": "2.2.2",
+        "fixed_version": "2.3.2, 2.2.5",
+        "severity": "HIGH"
+      },
+      "candidate": {
+        "ecosystem": "PyPI",
+        "package": "flask",
+        "cve_id": "CVE-2023-30861",
+        "installed_version": "2.2.2",
+        "fixed_version": "2.2.5"
+      },
+      "matched_evidence": [
+        {
+          "source_id": "GHSA-m2qf-hxjv-5gpq",
+          "source_kind": "github_advisory",
+          "url": "https://github.com/advisories/GHSA-m2qf-hxjv-5gpq",
+          "api_url": "https://api.github.com/advisories?cve_id=CVE-2023-30861&ecosystem=pip&type=reviewed&per_page=20",
+          "sha256": "bfcfffda983fc6c0b2ccbc20c2f94095a99429b3588fb973c7a74be5bf62ccb2",
+          "captured_at": "2026-12-03T13:07:58.985651+00:00",
+          "package": "flask",
+          "affected_range": "< 2.2.5",
+          "fixed_version": "2.2.5"
+        },
+        {
+          "source_id": "PYSEC-2023-62",
+          "source_kind": "osv",
+          "url": "https://osv.dev/vulnerability/PYSEC-2023-62",
+          "api_url": "https://api.osv.dev/v1/vulns/PYSEC-2023-62",
+          "sha256": "75f2ce85bb313235c5d473ba6b5a5b76b26efe59463c32c60808e62dc4ac919c",
+          "captured_at": "2026-12-03T13:11:03.280341+00:00",
+          "upstream": "PyPA",
+          "package": "flask",
+          "affected_range": "< 2.2.5",
+          "affected_ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.2.5"
+                }
+              ]
+            },
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "2.3.0"
+                },
+                {
+                  "fixed": "2.3.2"
+                }
+              ]
+            }
+          ],
+          "matched_interval": {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "2.2.5"
+              }
+            ]
+          },
+          "fixed_version": "2.2.5",
+          "aliases": [
+            "CVE-2023-30861",
+            "GHSA-m2qf-hxjv-5gpq"
+          ]
+        }
+      ],
+      "contextual_reviewed": [
+        {
+          "source_id": "GHSA-m2qf-hxjv-5gpq",
+          "package": "flask",
+          "affected_range": ">= 2.3.0, < 2.3.2",
+          "fixed_version": "2.3.2"
+        }
+      ],
+      "retrieval_manifest_sha256": "4c3beaab26d94cf0f610e00d2e09ae0e6d30ddf7026dda74b276365e6c72e7be",
+      "cve_context": [
+        {
+          "source_id": "CVE-2023-30861",
+          "source_kind": "cve_list",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2023-30861",
+          "api_url": "https://cveawg.mitre.org/api/cve/CVE-2023-30861",
+          "sha256": "8a3cf859512b2ddaefaf4b989eacf6392ea7f22ac2b3c9b16be3e18f0bcea9d3",
+          "captured_at": "2026-12-03T13:11:03.964922+00:00",
+          "upstream": "GitHub_M",
+          "products": [
+            {
+              "product": "flask",
+              "versions": [
+                {
+                  "version": ">= 2.3.0, < 2.3.2",
+                  "status": "affected"
+                },
+                {
+                  "version": "< 2.2.5",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

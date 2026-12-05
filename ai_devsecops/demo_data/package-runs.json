@@ -1,0 +1,282 @@
+{
+  "evidence_class": "historical_linux_worker_receipt_excerpt",
+  "runs": [
+    {
+      "run_id": "9482930a2a6746f3ae04243f838746c8",
+      "created_at": "2026-11-22T05:19:03.890809+00:00",
+      "source": {
+        "kind": "zip",
+        "filename": "native-acceptance.zip",
+        "sha256": "a2b22157fac9efbdc7618abca65735ea86b35943f7924c5d6a6d5e442001f54e",
+        "size": 1687
+      },
+      "status": "verified",
+      "input_record_sha256": "91db2471065a411145ea9a2d5465604b1ff461cc8499f047169f201046acc35f",
+      "target": {
+        "cve_id": "CVE-2021-23337",
+        "package": "lodash",
+        "installed_version": "4.17.20",
+        "fixed_version": "4.17.21"
+      },
+      "changed_files": [
+        "package.json",
+        "package-lock.json"
+      ],
+      "baseline": {
+        "provider": "systemd",
+        "passed": true,
+        "contract_sha256": "c0fe5696d1f4530997702530f070e5c408260f1565f10efdf8fbb797fa9322cb",
+        "runtime_sha256": "78642dca44be24daff96a5f17d41692ad62d444fd33f5d63b10369dd3c7973d5",
+        "artifact_sha256": "55f97b414d9c035bf5ae916dbcd1bc987d2857ae46fbea51002302c1a3af9fd1",
+        "db_sha256": "9d4b9cf642333eedc20a9739039879efb9ed65280259761f078de636f6588b11",
+        "checks": [
+          {
+            "kind": "install",
+            "passed": true
+          },
+          {
+            "kind": "build",
+            "passed": true,
+            "returncode": 0,
+            "argv": [
+              "node",
+              "build.cjs"
+            ]
+          },
+          {
+            "kind": "test",
+            "passed": true,
+            "returncode": 0,
+            "argv": [
+              "node",
+              "--test",
+              "test.cjs"
+            ]
+          },
+          {
+            "kind": "health",
+            "passed": true,
+            "argv": [
+              "node",
+              "dist/server.cjs"
+            ],
+            "http": [
+              {
+                "path": "/health",
+                "status": 200,
+                "passed": true
+              },
+              {
+                "path": "/demo",
+                "status": 200,
+                "passed": true
+              }
+            ]
+          }
+        ],
+        "findings": 4
+      },
+      "candidate": {
+        "provider": "systemd",
+        "passed": true,
+        "contract_sha256": "c0fe5696d1f4530997702530f070e5c408260f1565f10efdf8fbb797fa9322cb",
+        "runtime_sha256": "78642dca44be24daff96a5f17d41692ad62d444fd33f5d63b10369dd3c7973d5",
+        "artifact_sha256": "62024f3a75a2992814195dfe8d427b1a5d39cb4ab8ead95ad348b320e68df20b",
+        "db_sha256": "9d4b9cf642333eedc20a9739039879efb9ed65280259761f078de636f6588b11",
+        "checks": [
+          {
+            "kind": "install",
+            "passed": true
+          },
+          {
+            "kind": "build",
+            "passed": true,
+            "returncode": 0,
+            "argv": [
+              "node",
+              "build.cjs"
+            ]
+          },
+          {
+            "kind": "test",
+            "passed": true,
+            "returncode": 0,
+            "argv": [
+              "node",
+              "--test",
+              "test.cjs"
+            ]
+          },
+          {
+            "kind": "health",
+            "passed": true,
+            "argv": [
+              "node",
+              "dist/server.cjs"
+            ],
+            "http": [
+              {
+                "path": "/health",
+                "status": 200,
+                "passed": true
+              },
+              {
+                "path": "/demo",
+                "status": 200,
+                "passed": true
+              }
+            ]
+          }
+        ],
+        "findings": 2
+      },
+      "security_comparison": {
+        "policy": "target-cve-no-new-high-critical-v1",
+        "passed": true,
+        "checks": {
+          "complete_scans": true,
+          "same_scanner_db": true,
+          "target_observed_before": true,
+          "target_absent_after": true,
+          "fixed_package_observed": true,
+          "no_new_high_critical": true
+        },
+        "target": {
+          "cve_id": "CVE-2021-23337",
+          "package": "lodash",
+          "installed_version": "4.17.20",
+          "fixed_version": "4.17.21"
+        },
+        "introduced_high_critical": [],
+        "residual_target": [],
+        "remaining_findings": 2,
+        "scope": "package CVE remediation; application exploitability not established"
+      }
+    },
+    {
+      "run_id": "f4bf71278797475b997f27e490119f3e",
+      "created_at": "2026-11-22T05:19:04.897790+00:00",
+      "source": {
+        "kind": "zip",
+        "filename": "native-acceptance.zip",
+        "sha256": "5db3e99cb6533befa0b9524c93c23a28aa8792efaa76ee2a879387d34d40814a",
+        "size": 2074
+      },
+      "status": "verified",
+      "input_record_sha256": "75bcc248bab1d3bbc2be6e3fe8d71649437cf9604067a0e9551824c7b14278d8",
+      "target": {
+        "ecosystem": "PyPI",
+        "package": "flask",
+        "cve_id": "CVE-2023-30861",
+        "installed_version": "2.2.2",
+        "fixed_version": "2.2.5"
+      },
+      "changed_files": [
+        "requirements.txt",
+        "ai-devsecops-python.lock",
+        "app.py"
+      ],
+      "baseline": {
+        "provider": "systemd",
+        "passed": true,
+        "contract_sha256": "fa044bde220a1b4d7e91e93c72d0852711678ba3824306c47e7ed7ba2f3a251a",
+        "runtime_sha256": "78642dca44be24daff96a5f17d41692ad62d444fd33f5d63b10369dd3c7973d5",
+        "artifact_sha256": "f6a4a98ad4f6d9b8c07879ad935d83483a5f01fa2e2cb30a92f78fb8296c3e81",
+        "db_sha256": "9d4b9cf642333eedc20a9739039879efb9ed65280259761f078de636f6588b11",
+        "checks": [
+          {
+            "kind": "install",
+            "passed": true
+          },
+          {
+            "kind": "test",
+            "passed": true,
+            "returncode": 0,
+            "argv": [
+              "python",
+              "tests/test_app.py"
+            ]
+          },
+          {
+            "kind": "health",
+            "passed": true,
+            "argv": [
+              "python",
+              "app.py"
+            ],
+            "http": [
+              {
+                "path": "/",
+                "status": 200,
+                "passed": true
+              }
+            ]
+          }
+        ],
+        "findings": 10
+      },
+      "candidate": {
+        "provider": "systemd",
+        "passed": true,
+        "contract_sha256": "fa044bde220a1b4d7e91e93c72d0852711678ba3824306c47e7ed7ba2f3a251a",
+        "runtime_sha256": "78642dca44be24daff96a5f17d41692ad62d444fd33f5d63b10369dd3c7973d5",
+        "artifact_sha256": "de99cba7334f0482b60877ddfc5197703d252851cdcc9a2e2a35976ff7ee3cf3",
+        "db_sha256": "9d4b9cf642333eedc20a9739039879efb9ed65280259761f078de636f6588b11",
+        "checks": [
+          {
+            "kind": "install",
+            "passed": true
+          },
+          {
+            "kind": "test",
+            "passed": true,
+            "returncode": 0,
+            "argv": [
+              "python",
+              "tests/test_app.py"
+            ]
+          },
+          {
+            "kind": "health",
+            "passed": true,
+            "argv": [
+              "python",
+              "app.py"
+            ],
+            "http": [
+              {
+                "path": "/",
+                "status": 200,
+                "passed": true
+              }
+            ]
+          }
+        ],
+        "findings": 9
+      },
+      "security_comparison": {
+        "policy": "target-cve-no-new-high-critical-v1",
+        "passed": true,
+        "checks": {
+          "complete_scans": true,
+          "same_scanner_db": true,
+          "target_observed_before": true,
+          "target_absent_after": true,
+          "fixed_package_observed": true,
+          "no_new_high_critical": true
+        },
+        "target": {
+          "ecosystem": "PyPI",
+          "package": "flask",
+          "cve_id": "CVE-2023-30861",
+          "installed_version": "2.2.2",
+          "fixed_version": "2.2.5"
+        },
+        "introduced_high_critical": [],
+        "residual_target": [],
+        "remaining_findings": 9,
+        "scope": "package CVE remediation; application exploitability not established"
+      }
+    }
+  ]
+}

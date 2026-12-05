@@ -1,0 +1,21 @@
+[Unit]
+Description=AI-DevSecOps registry and advisory egress relay
+After=network.target
+
+[Service]
+DynamicUser=yes
+User=ai-devsecops-egress
+EnvironmentFile=-/etc/ai-devsecops/egress.env
+ExecStart=/opt/ai-devsecops/venv/bin/python -I -m ai_devsecops.egress
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+MemoryMax=128M
+TasksMax=32
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

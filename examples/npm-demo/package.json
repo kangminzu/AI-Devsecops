@@ -1,0 +1,8 @@
+{
+  "name": "ai-devsecops-interim-demo",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {"node": ">=20"},
+  "scripts": {"build": "node build.cjs", "test": "node --test test.cjs"},
+  "dependencies": {"lodash": "4.17.20"}
+}

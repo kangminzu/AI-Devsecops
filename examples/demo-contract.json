@@ -1,0 +1,12 @@
+{
+  "provider": "systemd",
+  "build": [{"argv": ["node", "build.cjs"], "cwd": ".", "timeout_seconds": 60}],
+  "tests": [{"argv": ["node", "--test", "test.cjs"], "cwd": ".", "timeout_seconds": 60}],
+  "start": {"argv": ["node", "dist/server.cjs"], "cwd": ".", "timeout_seconds": 30},
+  "probes": [
+    {"path": "/health", "status": 200, "body_contains": "ready"},
+    {"path": "/demo", "status": 200, "body_contains": "[1,2,3]"}
+  ],
+  "memory_mb": 512,
+  "cpus": 1
+}

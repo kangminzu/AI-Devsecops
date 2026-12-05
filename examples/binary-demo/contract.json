@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "purpose": "Reference behavior contract for a future Recovery Agent acceptance test. This source is the control and must not be supplied to the Recovery Agent.",
+  "executable": "binary-demo",
+  "cases": [
+    {
+      "id": "zero",
+      "argv": ["0"],
+      "stdout": "square=0\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "id": "ordinary-number",
+      "argv": ["12"],
+      "stdout": "square=144\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "id": "upper-bound",
+      "argv": ["9999"],
+      "stdout": "square=99980001\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "id": "missing-input",
+      "argv": [],
+      "stdout": "",
+      "stderr": "usage: binary-demo INTEGER\n",
+      "exit_code": 64
+    },
+    {
+      "id": "non-numeric-input",
+      "argv": ["twelve"],
+      "stdout": "",
+      "stderr": "error: input must be an integer\n",
+      "exit_code": 65
+    },
+    {
+      "id": "negative-input",
+      "argv": ["-1"],
+      "stdout": "",
+      "stderr": "error: input must be an integer\n",
+      "exit_code": 65
+    },
+    {
+      "id": "out-of-range-input",
+      "argv": ["10000"],
+      "stdout": "",
+      "stderr": "error: input must be between 0 and 9999\n",
+      "exit_code": 65
+    }
+  ]
+}

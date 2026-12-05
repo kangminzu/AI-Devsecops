@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-devsecops"
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "Agent-based DevSecOps for source and binary analysis, patch planning, and isolated verification"
+readme = "README.md"
+license = "MIT"
+dependencies = ["fastapi==0.141.1", "httpx==0.28.1", "jinja2==3.1.6", "langgraph==1.2.11", "uvicorn==0.52.4", "pyelftools==0.32", "pefile==2024.8.26", "macholib==1.16.3", "packaging>=24"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1"]
+
+[project.scripts]
+ai-devsecops = "ai_devsecops.cli:main"
+
+[project.urls]
+Repository = "https://github.com/kangminzu/AI-Devsecops"
+Issues = "https://github.com/kangminzu/AI-Devsecops/issues"
+
+[tool.setuptools.packages.find]
+include = ["ai_devsecops*"]
+
+[tool.setuptools.package-data]
+ai_devsecops = ["templates/*.html", "static/*", "worker/checks/*.cjs", "demo_data/*.json"]
+
+[tool.setuptools.data-files]
+"share/ai-devsecops/deploy" = ["deploy/*.service", "deploy/*.sh", "deploy/*.py", "deploy/*.yaml", "deploy/*.example", "deploy/README.md"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

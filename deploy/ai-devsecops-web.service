@@ -1,0 +1,28 @@
+[Unit]
+Description=AI-DevSecOps web application
+After=network.target
+
+[Service]
+Type=simple
+User=ai-devsecops
+Group=ai-devsecops
+UMask=0007
+EnvironmentFile=/etc/ai-devsecops/web.env
+EnvironmentFile=-/etc/ai-devsecops/operations.env
+Environment=AI_DEVSECOPS_QUEUE=1
+Environment=AI_DEVSECOPS_TRIVY_BIN=/usr/local/bin/trivy
+ExecStart=/opt/ai-devsecops/venv/bin/ai-devsecops serve --host 127.0.0.1 --port 8766
+Restart=on-failure
+RestartSec=5
+MemoryMax=384M
+MemorySwapMax=0
+CPUQuota=100%
+TasksMax=128
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/ai-devsecops
+
+[Install]
+WantedBy=multi-user.target

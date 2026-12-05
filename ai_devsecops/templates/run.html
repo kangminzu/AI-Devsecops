@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ run.title }} · AI-DevSecOps{% endblock %}
+{% block scripts %}<script defer src="/static/workflow.js"></script>{% endblock %}
+{% block body %}
+<a class="back" href="/">← 작업 목록</a>
+<div class="heading"><h1>{{ run.title }}</h1><span class="status {{ run.status }}">{{ labels.get(run.status,run.status) }}</span></div>
+<p class="runid">Run <code>{{ run.run_id }}</code></p>
+<p class="hint">{{ "이 브라우저에서 작업을 변경할 수 있습니다. 링크를 공유하면 받은 사람은 결과와 diff를 열람할 수 있습니다." if can_edit else "공유된 작업을 열람하고 있습니다. 변경과 승인은 등록한 브라우저 또는 CLI에서 할 수 있습니다." }}</p>
+{% if can_edit %}<button id="delete-run" data-run="{{ run.run_id }}" {% if job_active %}disabled{% endif %}>작업 삭제</button><p id="delete-message" role="status"></p>{% endif %}
+<div class="detail-grid">
+<section class="panel snapshot"><h2>원본 스냅샷</h2><dl>
+<dt>입력</dt><dd>{{ {'github':'GitHub 저장소','zip':'소스 ZIP','binary':'바이너리'}[run.source.kind] }}</dd>
+{% if run.source.repository %}
+<dt>저장소</dt><dd><a href="{{ run.source.repository }}">{{ run.source.repository }}</a></dd>
+<dt>요청한 ref</dt><dd>{{ run.source.ref or '기본 브랜치' }}</dd>
+{% endif %}
+{% if run.source.commit %}<dt>고정 commit</dt><dd><code>{{ run.source.commit }}</code></dd>{% endif %}
+{% if run.source.sha256 %}<dt>입력 SHA-256</dt><dd><code>{{ run.source.sha256 }}</code></dd>{% endif %}
+{% if run.source.size is defined %}<dt>크기</dt><dd>{{ "{:,}".format(run.source.size) }} bytes</dd>{% endif %}
+<dt>등록 시각 (UTC)</dt><dd>{{ run.created_at[:19]|replace('T', ' ') }}</dd>
+</dl></section>
+<div>
+{% if run.profile and run.source.kind == 'binary' %}
+<section class="panel"><h2>바이너리 정적 분석</h2><p>{{ run.profile.format }} · {{ run.profile.architecture }} · {{ run.profile.tool }} {{ run.profile.tool_version }}</p>
+<p>{{ run.profile.scope }}</p>
+<p><a href="/api/runs/{{ run.run_id }}/binary-report" download>정적 분석 보고서 다운로드 (JSON)</a></p>
+<h3>연결 라이브러리</h3><pre>{{ run.profile.libraries|join('\n') or '미확인' }}</pre>
+<details><summary>관찰한 심볼 {{ run.profile.symbols|length }}개</summary><pre>{{ run.profile.symbols|join('\n') or '미확인' }}</pre></details></section>
+{% elif run.profile %}{% include 'workflow.html' %}
+<section class="profile"><h2>Application Profile</h2>
+<div class="metrics"><div><small>추정 런타임</small><strong>{{ run.profile.runtimes|join(' · ') or '미확인' }}</strong></div>
+<div><small>관찰한 파일</small><strong>{{ "{:,}".format(run.profile.file_count) }}</strong></div>
+<div><small>프로젝트 루트</small><strong>{{ run.profile.roots|length }}</strong></div></div>
+{% if run.profile.roots %}<p class="hint">Manifest 기준 루트 &nbsp; <code>{{ run.profile.roots|join(' · ') }}</code></p>{% endif %}
+{% set locks = run.profile.observations|selectattr('kind', 'equalto', 'Lockfile')|list %}
+{% if not locks %}<p class="notice">분석 범위에서 lockfile을 찾지 못했습니다. 설치 버전은 미확인입니다.</p>{% endif %}
+<h3>관찰 근거</h3>
+<p class="hint">파일에 선언된 값과 런타임 추정을 표시합니다. 빌드·테스트 명령은 실행 전입니다.</p>
+{% for item in run.profile.observations %}
+<details><summary><span class="kind">{{ item.kind }}</span><div><b>{{ item.value }}{% if item.truncated %} … (일부 표시){% endif %}</b><small>{{ item.path }}{% if item.field %} · {{ item.field }}{% endif %}</small></div></summary>
+<div class="evidence"><span>{{ '파일에서 추정' if item.confidence == 'inferred' else '파일에서 관찰' }} · 파일 SHA-256</span><code>{{ item.file_sha256 }}</code></div></details>
+{% else %}<p class="empty">지원하는 manifest 또는 빌드·테스트 단서를 찾지 못했습니다.</p>{% endfor %}
+{% for warning in run.profile.warnings %}<p class="notice">{{ warning }}</p>{% endfor %}
+<details><summary>분석 도구와 파일 목록 해시</summary><div class="evidence">{{ run.profile.tool }} {{ run.profile.tool_version }}<code>{{ run.profile.tree_sha256 }}</code></div></details>
+</section>
+{% elif run.job %}{% include 'workflow.html' %}
+{% else %}<section class="panel"><h2>등록을 완료하지 못했습니다</h2><p>{{ run.error }}</p><p class="hint">중단 단계 &nbsp; <code>{{ run.stage }}</code></p><a href="/">다시 등록하기 →</a></section>{% endif %}
+</div></div>
+{% endblock %}

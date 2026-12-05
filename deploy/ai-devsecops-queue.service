@@ -1,0 +1,29 @@
+[Unit]
+Description=AI-DevSecOps durable workflow consumer
+After=network.target ai-devsecops-worker.service
+
+[Service]
+Type=simple
+User=ai-devsecops
+Group=ai-devsecops
+UMask=0007
+EnvironmentFile=/etc/ai-devsecops/web.env
+EnvironmentFile=-/etc/ai-devsecops/operations.env
+Environment=AI_DEVSECOPS_TRIVY_BIN=/usr/local/bin/trivy
+ExecStart=/opt/ai-devsecops/venv/bin/ai-devsecops queue
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=120
+KillMode=control-group
+MemoryMax=1536M
+MemorySwapMax=0
+CPUQuota=150%
+TasksMax=128
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/ai-devsecops
+
+[Install]
+WantedBy=multi-user.target

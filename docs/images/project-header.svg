@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="200" viewBox="0 0 1000 200" role="img" aria-labelledby="title desc">
+  <title id="title">AI-DevSecOps</title>
+  <desc id="desc">An agent-based DevSecOps platform for software analysis and recovery. Source inputs support patch verification. Binary inputs support static analysis.</desc>
+  <defs>
+    <linearGradient id="field" x2="1" y2="0.35" gradientUnits="objectBoundingBox">
+      <stop stop-color="#0d201c"/>
+      <stop offset="0.62" stop-color="#15382e"/>
+      <stop offset="1" stop-color="#1b4939"/>
+    </linearGradient>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#b1d8c7" opacity=".28"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop offset=".46" stop-color="black"/>
+      <stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <mask id="grid-mask"><rect width="1000" height="200" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="1000" height="200" rx="16" fill="url(#field)"/>
+  <rect width="1000" height="200" rx="16" fill="url(#grid)" mask="url(#grid-mask)"/>
+  <g font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
+    <text x="42" y="109" font-size="68" font-weight="700" letter-spacing="-3" fill="#f5fbf7">AI-DevSecOps</text>
+    <text x="46" y="149" font-size="23" fill="#b8dbcb">Software analysis and recovery</text>
+  </g>
+  <g transform="translate(626 35)">
+    <rect width="322" height="130" rx="9" fill="#102b23" stroke="#5e8b78"/>
+    <path d="M0 38h322" stroke="#416957"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">
+      <text x="17" y="25" font-size="15" fill="#c6e1d4">Analysis workflows</text>
+      <text x="17" y="73" fill="#c1efce">Source</text>
+      <text x="106" y="73" fill="#edf5f0">Patch verification</text>
+      <text x="17" y="107" fill="#c1efce">Binary</text>
+      <text x="106" y="107" fill="#edf5f0">Static analysis</text>
+    </g>
+  </g>
+</svg>

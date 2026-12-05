@@ -1,0 +1,11 @@
+{
+  "provider": "systemd",
+  "build": [],
+  "tests": [{"argv": ["python", "tests/test_app.py"], "cwd": ".", "timeout_seconds": 60, "stdout_contains": ["FUNCTIONAL_TESTS=2 PASSED=2"]}],
+  "start": {"argv": ["python", "app.py"], "cwd": ".", "timeout_seconds": 60},
+  "port": 8080,
+  "probes": [{"path": "/", "status": 200, "body_contains": "&lt;sandbox&gt;"}],
+  "memory_mb": 512,
+  "cpus": 1,
+  "disk_mb": 512
+}

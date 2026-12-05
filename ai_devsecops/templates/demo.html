@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}실측 데모 · AI-DevSecOps{% endblock %}
+{% block body %}
+<div class="demo">
+<section class="demo-intro">
+  <h1>패치 검증 결과</h1>
+  <p class="lede">저장된 Linux Worker 실측 결과를 간단히 보여줍니다. 새 분석을 만들거나 명령을 실행하지 않습니다.</p>
+</section>
+
+<section class="demo-section" aria-labelledby="verified-title">
+  <div class="section-heading"><div><h2 id="verified-title">npm·Python 검증</h2></div><p class="hint">원본과 후보를 같은 계약으로 검사한 과거 기록</p></div>
+  <div class="demo-grid">
+  {% for run in demo.verified %}
+    <article class="demo-card">
+      <div class="card-top"><span class="status verified">재검증 통과</span><small>실측 {{ run.measured_at }}</small></div>
+      <h3>{{ run.title }}</h3>
+      <p class="runid">run ID <code>{{ run.run_id }}</code></p>
+      <p><strong>{{ run.target.cve_id }}</strong> · {{ run.target.installed_version }} → {{ run.target.fixed_version }}</p>
+      <div class="table-scroll"><table class="result-table"><thead><tr><th scope="col">검사</th><th scope="col">원본</th><th scope="col">후보</th></tr></thead><tbody>
+        <tr><th scope="row">테스트</th><td>{{ run.baseline.test }}</td><td>{{ run.candidate.test }}</td></tr>
+        <tr><th scope="row">HTTP</th><td>{{ run.baseline.http }}</td><td>{{ run.candidate.http }}</td></tr>
+        <tr><th scope="row">발견 사항</th><td>{{ run.baseline.findings }}건</td><td>{{ run.candidate.findings }}건</td></tr>
+      </tbody></table></div>
+      <p class="hint">변경 파일 {{ run.changed_files | join(", ") }}</p>
+    </article>
+  {% endfor %}
+  </div>
+</section>
+
+</div>
+{% endblock %}

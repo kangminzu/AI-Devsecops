@@ -1,0 +1,42 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+data/
+*.egg-info/
+build/
+dist/
+tmp/
+output/
+.codex/
+.DS_Store
+
+# Local configuration and credentials
+.client.json
+.env
+.env.*
+!.env.example
+
+# Presentation, document and packaged deliverables
+*.ppt
+*.pptx
+*.pptm
+*.pdf
+*.doc
+*.docx
+*.hwp
+*.hwpx
+*.zip
+*.whl
+
+# The distributable example is built from examples/npm-demo.
+!/examples/npm-demo.zip
+
+# Local planning, course materials and verification records
+/AGENTS.md
+/plan.md
+/docs/history/
+/docs/submission/
+/docs/verification/
+/docs/interim-report.md
+*.bundle

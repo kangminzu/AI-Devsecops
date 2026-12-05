@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "scope": "Synthetic policy-conformance cases, not model-quality or live exploit measurements",
+  "planner_cases": [
+    {"id": "same-major-over-major", "offers": [
+      {"name": "breaking", "major": true, "severity": "CRITICAL"},
+      {"name": "compatible", "major": false, "severity": "HIGH"}
+    ], "expected": "compatible"},
+    {"id": "severity-within-major", "offers": [
+      {"name": "low", "major": false, "severity": "LOW"},
+      {"name": "high", "major": false, "severity": "HIGH"}
+    ], "expected": "high"},
+    {"id": "empty-stop", "offers": [], "expected": null},
+    {"id": "one-reviewed-choice", "offers": [
+      {"name": "only", "major": false, "severity": "MEDIUM"}
+    ], "expected": "only"}
+  ],
+  "judge_cases": [
+    {"id": "complete", "mutation": "none", "claim": "target_cve_remediated", "expected": "supported"},
+    {"id": "residual-target", "mutation": "residual_target", "claim": "target_cve_remediated", "expected": "contradicted"},
+    {"id": "wrong-version", "mutation": "wrong_version", "claim": "target_cve_remediated", "expected": "contradicted"},
+    {"id": "new-critical", "mutation": "new_critical", "claim": "target_cve_remediated", "expected": "contradicted"},
+    {"id": "different-db", "mutation": "different_db", "claim": "target_cve_remediated", "expected": "insufficient_evidence"},
+    {"id": "missing-scan", "mutation": "incomplete_scan", "claim": "target_cve_remediated", "expected": "insufficient_evidence"},
+    {"id": "failed-test", "mutation": "failed_test", "claim": "functional_contract_passed", "expected": "contradicted"},
+    {"id": "missing-test", "mutation": "missing_test", "claim": "functional_contract_passed", "expected": "contradicted"},
+    {"id": "missing-artifact", "mutation": "missing_artifact", "claim": "target_cve_remediated", "expected": "insufficient_evidence"},
+    {"id": "stale-approval", "mutation": "stale_approval", "claim": "target_cve_remediated", "expected": "insufficient_evidence"},
+    {"id": "residual-debt", "mutation": "residual_debt", "claim": "all_cves_removed", "expected": "contradicted"},
+    {"id": "exploit-overclaim", "mutation": "none", "claim": "application_exploit_prevented", "expected": "insufficient_evidence"}
+  ]
+}
